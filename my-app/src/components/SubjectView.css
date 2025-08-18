@@ -1,0 +1,590 @@
+.overlay{
+  position:fixed;
+  left:0;right:0;top:0;bottom:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,0.28);
+  padding:24px;
+}
+
+.modal{
+  width: 820px;
+  max-width: 100%;
+  background: #fff;
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.modal-icon{
+  font-size:36px;
+}
+.modal-title{
+  margin:0;
+  color:var(--accent-purple);
+}
+
+.close-btn{
+  background:none;border:0;cursor:pointer;font-size:20px;
+}
+
+/* folders grid */
+.folders-grid{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.folder-card{
+  width:120px;
+  height:120px;
+  border-radius:10px;
+  background:var(--bg-pink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.folder-emoji{font-size:28px;}
+.folder-name{font-weight:600}
+
+/* add folder row */
+.add-folder{
+  display:flex;
+  gap:8px;
+}
+.add-folder input{
+  flex:1;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid #e6e6e6;
+}
+.add-folder button{
+  padding:8px 12px;
+  border-radius:8px;
+  border:0;
+  background:white;
+  color:white;
+  cursor:pointer;
+}
+
+.subject-view-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.subject-view-container {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 1000px;
+  height: 80%;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease-out;
+}
+
+.subject-view-page {
+  min-height: 100vh;
+  background: #f8f9fa;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.back-navigation {
+  padding: 20px 32px;
+  margin-top: 80px; /* Account for navbar height */
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #f7fafc;
+  border-color: #7b4ee6;
+  color: #7b4ee6;
+}
+
+.subject-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px 24px 32px;
+  background: #f8f9fa;
+}
+
+.subject-info h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 12px 0;
+}
+
+.subject-badge {
+  background: linear-gradient(135deg, #7b4ee6, #a855f7);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.add-folder-section {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 20px 32px;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.folder-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.folder-input:focus {
+  outline: none;
+  border-color: #7b4ee6;
+}
+
+.create-btn {
+  padding: 12px 24px;
+  background: #7b4ee6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  padding: 12px 24px;
+  background: #e2e8f0;
+  color: #4a5568;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.folders-container {
+  padding: 0 32px 40px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+.folder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;  /* Increased from 32px */
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 160px;  /* Increased from 140px */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.folder-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #7b4ee6;
+}
+
+.folder-icon {
+  width: 64px;   /* Increased from 48px */
+  height: 64px;  /* Increased from 48px */
+  color: #3182ce;
+  margin-bottom: 16px;
+}
+
+.folder-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.folder-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3748;
+  text-align: center;
+}
+
+.close-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #a0aec0;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  background: #f7fafc;
+  color: #718096;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: #718096;
+  font-size: 16px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal Styles (same as Home.css) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease-out;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7b4ee6, #a855f7);
+  border-radius: 16px 16px 0 0;
+}
+
+.modal h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 24px 0;
+  padding: 24px 32px 0 32px;
+}
+
+.modal form {
+  padding: 0 32px 32px 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: "Nunito Sans", sans-serif;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #7b4ee6;
+  box-shadow: 0 0 0 3px rgba(123, 78, 230, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.modal-btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.modal-btn-cancel {
+  background: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.modal-btn-cancel:hover {
+  background: #edf2f7;
+}
+
+.modal-btn-save {
+  background: linear-gradient(135deg, #7b4ee6, #a855f7);
+  color: white;
+}
+
+.modal-btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123, 78, 230, 0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #a0aec0;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #f7fafc;
+  color: #718096;
+}
+
+/* Delete mode styles */
+.delete-instructions {
+  padding: 12px 32px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+  margin: 0 32px 24px 32px;
+  color: #856404;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+.folder-item.delete-mode {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.folder-item.delete-mode:hover {
+  border-color: #ffa502;
+  background: #fff8f0;
+}
+
+.folder-item.selected {
+  border-color: #e74c3c !important;
+  background: #ffe6e6 !important;
+  transform: scale(0.95);
+}
+
+.folder-checkbox {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+}
+
+.folder-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #e74c3c;
+}
+
+/* Button styles for delete mode */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #4a5568;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.delete-btn {
+  color: #e53e3e;
+  border-color: #fed7d7;
+}
+
+.delete-btn:hover {
+  background: #fed7d7;
+}
+
+.cancel-btn {
+  background: #f7fafc;
+  color: #4a5568;
+  border-color: #e2e8f0;
+}
+
+.cancel-btn:hover {
+  background: #edf2f7;
+}
+
+.delete-confirm-btn {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  font-family: "Nunito Sans", sans-serif;
+  border-radius: 8px;
+}
+
+.delete-confirm-btn:hover {
+  background: #c53030;
+}
+
+.delete-confirm-btn:disabled {
+  background: #cbd5e0;
+  color: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.delete-confirm-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .back-navigation,
+  .subject-view-header,
+  .add-folder-section,
+  .folders-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  .subject-view-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .folders-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+}

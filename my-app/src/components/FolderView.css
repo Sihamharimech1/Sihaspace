@@ -1,0 +1,591 @@
+.folder-view-page {
+  min-height: 100vh;
+  background: #f8f9fa;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.breadcrumb-navigation {
+  display: flex;
+  align-items: center;
+  padding: 20px 32px;
+  font-size: 14px;
+  color: #718096;
+}
+
+.breadcrumb-btn {
+  background: none;
+  border: none;
+  color: #7b4ee6;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.breadcrumb-btn:hover {
+  background: #edf2f7;
+}
+
+.breadcrumb-separator {
+  margin: 0 8px;
+  color: #cbd5e0;
+}
+
+.breadcrumb-current {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.folder-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px 24px 32px;
+  background: #f8f9fa;
+}
+
+.folder-info h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 12px 0;
+}
+
+.folder-badge {
+  background: linear-gradient(135deg, #7b4ee6, #a855f7);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #4a5568;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.delete-btn {
+  color: #e53e3e;
+  border-color: #fed7d7;
+}
+
+.delete-btn:hover {
+  background: #fed7d7;
+}
+
+.cancel-btn {
+  background: #f7fafc;
+  color: #4a5568;
+  border-color: #e2e8f0;
+}
+
+.cancel-btn:hover {
+  background: #edf2f7;
+}
+
+.delete-confirm-btn {
+  background: #e53e3e;
+  color: white;
+  border: none;
+}
+
+.delete-confirm-btn:hover {
+  background: #c53030;
+}
+
+.delete-confirm-btn:disabled {
+  background: #cbd5e0;
+  color: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.delete-instructions {
+  padding: 12px 32px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+  margin: 0 32px 24px 32px;
+  color: #856404;
+  font-size: 14px;
+  text-align: center;
+}
+
+.files-container {
+  padding: 0 32px 40px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.file-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 140px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.file-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #7b4ee6;
+}
+
+.file-item.delete-mode {
+  cursor: pointer;
+  user-select: none;
+}
+
+.file-item.delete-mode:hover {
+  border-color: #ffa502;
+  background: #fff8f0;
+}
+
+.file-item.selected {
+  border-color: #e74c3c !important;
+  background: #ffe6e6 !important;
+  transform: scale(0.95);
+}
+
+.file-checkbox {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+}
+
+.file-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #e74c3c;
+}
+
+.file-icon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.file-icon-fa {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+/* PDF Files */
+.fa-file-pdf {
+  color: #dc3545;
+}
+
+/* Word Documents */
+.fa-file-word {
+  color: #2b579a;
+}
+
+/* Excel Files */
+.fa-file-excel {
+  color: #217346;
+}
+
+/* PowerPoint Files */
+.fa-file-powerpoint {
+  color: #d24726;
+}
+
+/* Image Files */
+.fa-file-image {
+  color: #6f42c1;
+}
+
+/* Video Files */
+.fa-file-video {
+  color: #6c757d;
+}
+
+/* Audio Files */
+.fa-file-audio {
+  color: #fd7e14;
+}
+
+/* Archive Files */
+.fa-file-archive {
+  color: #6f7886;
+}
+
+/* Code Files */
+.fa-file-code {
+  color: #28a745;
+}
+
+/* Text Files */
+.fa-file-alt {
+  color: #495057;
+}
+
+/* CSV Files */
+.fa-file-csv {
+  color: #217346;
+}
+
+/* Default Files */
+.fa-file {
+  color: #6c757d;
+}
+
+.file-extension {
+  font-size: 10px;
+  font-weight: 700;
+  color: #4a5568;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Hover effects */
+.file-item:hover .file-icon-fa {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease-out;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7b4ee6, #a855f7);
+  border-radius: 16px 16px 0 0;
+}
+
+.modal h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 24px 0;
+  padding: 24px 32px 0 32px;
+}
+
+.modal form {
+  padding: 0 32px 32px 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.file-input-wrapper {
+  position: relative;
+}
+
+.file-input {
+  opacity: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.file-input-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px dashed #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #f7fafc;
+}
+
+.file-input-button:hover {
+  border-color: #7b4ee6;
+  background: #edf2f7;
+}
+
+.file-input-button.file-selected {
+  border-color: #38a169;
+  background: #f0fff4;
+  border-style: solid;
+}
+
+.file-preview {
+  margin-top: 8px;
+  color: #718096;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.modal-btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.modal-btn-cancel {
+  background: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.modal-btn-cancel:hover {
+  background: #edf2f7;
+}
+
+.modal-btn-save {
+  background: linear-gradient(135deg, #7b4ee6, #a855f7);
+  color: white;
+}
+
+.modal-btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123, 78, 230, 0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #a0aec0;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #f7fafc;
+  color: #718096;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .breadcrumb-navigation,
+  .folder-view-header,
+  .files-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  .folder-view-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .files-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+}
+
+.context-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+
+.context-menu {
+  position: fixed;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+  min-width: 150px;
+  padding: 4px 0;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4a5568;
+  transition: background-color 0.2s ease;
+}
+
+.context-menu-item:hover {
+  background: #f7fafc;
+}
+
+.context-menu-item i {
+  font-size: 12px;
+  width: 16px;
+}
+
+/* Add cursor pointer for file items */
+.file-item {
+  /* ...existing styles... */
+  cursor: pointer;
+}
+
+/* .file-item:not(.delete-mode):hover {
+  /* ...existing hover styles... */
+*/
+
+/* Add visual feedback for openable files */
+.file-item::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  background: #28a745;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.file-item:hover::after {
+  opacity: 1;
+}
+
+
+
+.add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123, 78, 230, 0.3);
+}
+.no-files {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 40px;
+  color: #718096;
+  /* min-height: 300px; Add minimum height for better centering */
+}
